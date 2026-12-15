@@ -44,3 +44,21 @@ flowchart LR
   browser --> api
   api --> db
   api --> trivia
+```
+
+## Контракты API
+Ответ JSON. Ошибки приходят как `{ "error": "текст" }`.
+- `POST /api/auth/register` и `POST /api/auth/login` — до 300 мс.
+- `GET /api/quizzes`, `GET /api/quizzes/:id` — до 300 мс.
+- `POST /api/quizzes/:id/questions` — до 300 мс.
+- `GET /api/quizzes/trivia/categories` — до 1 с, это внешний вызов.
+- `POST /api/quizzes/:id/import` — до 2 с, это внешний вызов и запись пачки вопросов.
+- Сокеты `organizer:create_session`, `participant:join`, `organizer:start_quiz`, `participant:answer` — событие уходит клиентам до 200 мс, не считая таймера вопроса.
+## База
+PostgreSQL. Основные таблицы: User, Quiz, Question, AnswerOption, QuizSession, Participant, Answer. Связи по внешним ключам, у пары «участник + вопрос» уникальный ответ. Этого хватает на расчётную запись: десятки тысяч строк в сутки против одной базы без шардирования. Индексы первичных ключей и уникальный roomCode закрывают вход в комнату и выборку истории.
+Игровые комнаты сейчас живут в памяти одного процесса. Для описанной нагрузки одного процесса достаточно. При росте в 10 раз комнаты выносятся в общее хранилище, API запускается несколькими копиями, PostgreSQL остаётся отдельным сервисом, картинки уходят в объектное хранилище.
+## Запуск
+```bash
+docker compose up --build
+```
+Клиент открывается на http://localhost:8080, сервер на http://localhost:3001.
