@@ -2,51 +2,9 @@ import { Router } from "express";
 import { prisma } from "../db.js";
 import { uploadImage } from "../upload.js";
 import { fetchTriviaCategories, fetchTriviaQuestions } from "../trivia/opentdb.js";
+import { validateQuestionPayload, pickQuizSettings } from "../quizValidation.js";
 
 export const quizzesRouter = Router();
-
-const QUESTION_TYPES = ["TEXT", "IMAGE"];
-const ANSWER_MODES = ["SINGLE", "MULTIPLE"];
-
-/**
- * Проверяет payload вопроса (используется и при создании, и при обновлении).
- * Возвращает строку с ошибкой или null, если всё ок.
- */
-function validateQuestionPayload(body) {
-  const { type, answerMode, text, options } = body;
-
-  if (!QUESTION_TYPES.includes(type)) {
-    return `type должен быть одним из: ${QUESTION_TYPES.join(", ")}`;
-  }
-  if (!ANSWER_MODES.includes(answerMode)) {
-    return `answerMode должен быть одним из: ${ANSWER_MODES.join(", ")}`;
-  }
-  if (!text || !text.trim()) {
-    return "Текст вопроса обязателен";
-  }
-  if (type === "IMAGE" && !body.imageUrl?.trim()) {
-    return "Для вопроса типа IMAGE нужно указать imageUrl";
-  }
-  if (!Array.isArray(options) || options.length < 2) {
-    return "Нужно минимум 2 варианта ответа";
-  }
-  if (options.some((o) => !o.text || !o.text.trim())) {
-    return "У каждого варианта ответа должен быть текст";
-  }
-  if (body.categoryId !== undefined && body.categoryId !== null && typeof body.categoryId !== "string") {
-    return "categoryId должен быть строкой или null";
-  }
-
-  const correctCount = options.filter((o) => o.isCorrect).length;
-  if (correctCount === 0) {
-    return "Нужно отметить хотя бы один правильный вариант";
-  }
-  if (answerMode === "SINGLE" && correctCount > 1) {
-    return "Для режима SINGLE может быть только один правильный вариант";
-  }
-
-  return null;
-}
 
 // ---------- Загрузка изображений ----------
 
@@ -126,20 +84,6 @@ quizzesRouter.get("/:id", async (req, res) => {
     res.status(500).json({ error: "Не удалось загрузить квиз" });
   }
 });
-
-// Извлекает и валидирует поля настроек квиза из тела запроса.
-// Все поля необязательны — если не переданы, просто не попадают в data.
-function pickQuizSettings(body) {
-  const data = {};
-  if (body.shuffleQuestions !== undefined) data.shuffleQuestions = !!body.shuffleQuestions;
-  if (body.shuffleAnswers !== undefined) data.shuffleAnswers = !!body.shuffleAnswers;
-  if (body.showCorrectAnswers !== undefined) data.showCorrectAnswers = !!body.showCorrectAnswers;
-  if (body.defaultTimeLimit !== undefined) {
-    const n = Number(body.defaultTimeLimit);
-    data.defaultTimeLimit = n > 0 ? n : 20;
-  }
-  return data;
-}
 
 // Создать новый (пустой) квиз
 quizzesRouter.post("/", async (req, res) => {

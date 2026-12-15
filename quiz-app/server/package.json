@@ -7,7 +7,9 @@
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
     "prisma:studio": "prisma studio",
-    "seed": "node prisma/seed.js"
+    "seed": "node prisma/seed.js",
+    "test": "node --test test/*.test.js",
+    "test:integration": "RUN_INTEGRATION=true node --test test/integration.test.js"
   },
   "prisma": {
     "seed": "node prisma/seed.js"
