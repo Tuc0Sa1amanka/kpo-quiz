@@ -1,0 +1,15 @@
+@startuml QuizApp-C4-Context
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+LAYOUT_LEFT_RIGHT()
+
+Person(organizer, "Организатор", "Создаёт квизы, запускает игры и просматривает результаты")
+Person(participant, "Участник", "Подключается к комнате и отвечает на вопросы")
+System(quiz, "Quiz App", "Веб-платформа для создания и проведения интерактивных викторин")
+System_Ext(trivia, "Open Trivia DB", "Внешний каталог категорий и вопросов")
+
+Rel(organizer, quiz, "Создаёт квизы, управляет играми, смотрит историю", "HTTPS / Socket.IO")
+Rel(participant, quiz, "Подключается по коду, отвечает, смотрит результаты", "HTTPS / Socket.IO")
+Rel(quiz, trivia, "Получает категории и вопросы", "HTTPS / JSON API")
+
+SHOW_LEGEND()
+@enduml

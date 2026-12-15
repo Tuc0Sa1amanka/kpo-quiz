@@ -1,0 +1,26 @@
+@startuml QuizApp-C4-Container
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+LAYOUT_LEFT_RIGHT()
+
+Person(organizer, "Организатор", "Создаёт и проводит викторины")
+Person(participant, "Участник", "Играет в викторины")
+System_Ext(trivia, "Open Trivia DB", "Внешний REST API вопросов")
+
+System_Boundary(quiz, "Quiz App") {
+  Container(browser, "Web UI", "React 18 / Vite", "Интерфейс организатора и участника в браузере")
+  Container(front, "Web server", "Nginx", "Раздаёт собранные статические файлы React")
+  Container(api, "Application server", "Node.js 22 / Express 4 / Socket.IO 4", "REST API, JWT, игровая логика и real-time события")
+  ContainerDb(db, "Database", "PostgreSQL 16", "Пользователи, квизы, вопросы, сессии, участники и ответы")
+  Container(files, "Image files", "Локальная файловая система", "Загруженные изображения вопросов")
+}
+
+Rel(organizer, browser, "Использует", "HTTPS")
+Rel(participant, browser, "Использует", "HTTPS")
+Rel(browser, front, "Загружает приложение", "HTTPS")
+Rel(browser, api, "HTTP API и игровые события", "HTTPS / Socket.IO")
+Rel(api, db, "Читает и записывает данные через Prisma", "SQL")
+Rel(api, files, "Сохраняет и отдаёт изображения", "File I/O / HTTP")
+Rel(api, trivia, "Импортирует категории и вопросы", "HTTPS / JSON")
+
+SHOW_LEGEND()
+@enduml
