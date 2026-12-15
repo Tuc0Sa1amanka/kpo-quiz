@@ -1,0 +1,524 @@
+/* ==========================================================================
+   Дизайн-токены — перенесены 1:1 с доски Miro
+   https://miro.com/app/board/uXjVH8FEiQE=/
+   ========================================================================== */
+:root {
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-open: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-header: #3b3b58;
+  --color-navy: #22223b;
+  --color-primary: #5b6ef5;
+  --color-primary-bg: #eff3ff;
+  --color-primary-border: #c7d6ff;
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+  --color-warning: #fbbf24;
+  --color-info: #3b82f6;
+  --color-orange: #f59e0b;
+
+  --color-gold: #ffd700;
+  --color-silver: #c0c0c0;
+  --color-bronze: #cd7f32;
+
+  --bg-page: #f5f6f8;
+  --bg-card: #ffffff;
+  --bg-card-muted: #f5f5f7;
+  --bg-card-muted2: #f0f0f5;
+
+  --border-color: #dddddd;
+  --border-color-light: #eeeeee;
+  --border-color-input: #cccccc;
+
+  --text-dark: #1a1a1a;
+  --text-muted: #666666;
+  --text-muted2: #999999;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg-page);
+  color: var(--text-dark);
+}
+
+.page {
+  max-width: 900px;
+  margin: 0 auto 64px;
+  padding: 0 16px;
+}
+
+/* ---------- Шапка приложения (фрейм "Quiz App", #3b3b58) ---------- */
+.topbar {
+  background: var(--color-header);
+  color: #ffffff;
+  margin: 0 -16px 24px;
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar h1 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.topbar .status-row {
+  margin-bottom: 0;
+}
+
+.topbar .muted {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-user button {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.topbar-user button:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid #e2e4ea;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.card-muted {
+  background: var(--bg-card-muted);
+  border-color: var(--border-color);
+}
+
+.card-info {
+  background: var(--color-primary-bg);
+  border-color: var(--color-primary-border);
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-family: var(--font-open);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.dot-on {
+  background: var(--color-success);
+}
+
+.dot-off {
+  background: var(--color-danger);
+}
+
+button {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  transition: filter 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+button:disabled {
+  background: #c7c9d9;
+  cursor: not-allowed;
+}
+
+/* Кнопки-акценты, встречающиеся на доске */
+button.primary-action {
+  background: var(--color-success);
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+button.danger {
+  background: transparent;
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color-input);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  min-width: 0;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-family: var(--font-open);
+}
+
+.muted2 {
+  color: var(--text-muted2);
+  font-size: 12px;
+  font-family: var(--font-open);
+}
+
+.log {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 13px;
+  color: #444;
+}
+
+.log li {
+  padding: 4px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.error {
+  color: var(--color-danger);
+  font-size: 13px;
+}
+
+.success {
+  color: var(--color-success);
+  font-size: 13px;
+}
+
+/* ---------- Пилюли-табы (Вход/Регистрация, Мои квизы/История) ---------- */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  background: var(--bg-card-muted2);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+
+.tabs button {
+  flex: 1;
+  background: transparent;
+  color: var(--text-dark);
+  border: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.tabs button.active {
+  background: var(--color-primary);
+  color: white;
+}
+
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color-input);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  margin-bottom: 12px;
+}
+
+/* ---------- Код комнаты (тёмная плашка, IBM Plex Mono) ---------- */
+.room-code-box {
+  background: var(--color-navy);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  text-align: center;
+  margin: 8px 0 4px;
+}
+
+.room-code {
+  font-family: var(--font-mono);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  color: #ffffff;
+}
+
+/* ---------- Список квизов / карточки на дашборде ---------- */
+.item-card {
+  background: var(--bg-card-muted);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.item-card .item-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.item-card .item-actions {
+  display: flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.add-item-row {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color-light);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  text-align: center;
+}
+
+.add-item-row button {
+  background: transparent;
+  color: var(--text-muted2);
+  border: none;
+}
+
+/* ---------- Live-вопрос: таймер ---------- */
+.timer-badge {
+  display: inline-block;
+  background: var(--color-warning);
+  color: var(--text-dark);
+  font-size: 22px;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  padding: 10px 22px;
+  font-family: var(--font-mono);
+}
+
+.question-text {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 18px 0;
+}
+
+/* ---------- Варианты ответа: список с процентом голосов (вид организатора) ---------- */
+.vote-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.vote-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-color-light);
+  font-size: 14px;
+}
+
+.vote-list li:last-child {
+  border-bottom: none;
+}
+
+/* ---------- Варианты ответа: цветные плитки (вид участника, kahoot-style) ---------- */
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+@media (max-width: 560px) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.option-btn {
+  color: #ffffff;
+  border: 3px solid transparent;
+  text-align: center;
+  padding: 24px 14px;
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  font-weight: 600;
+  min-height: 90px;
+}
+
+.option-btn.opt-0 { background: var(--color-danger); }
+.option-btn.opt-1 { background: var(--color-info); }
+.option-btn.opt-2 { background: var(--color-orange); }
+.option-btn.opt-3 { background: var(--color-success); }
+.option-btn.opt-4 { background: #a855f7; }
+.option-btn.opt-5 { background: #06b6d4; }
+
+.option-btn.selected {
+  border-color: #1a1a1a;
+}
+
+.option-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Лидерборд: подиум (топ-3) ---------- */
+.podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  margin: 12px 0 20px;
+  text-align: center;
+}
+
+.podium-place {
+  border-radius: var(--radius-md);
+  padding: 16px 12px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-dark);
+}
+
+.podium-place .rank-name {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.podium-place .rank-score {
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.podium-place.place-1 {
+  background: var(--color-gold);
+  min-height: 170px;
+  width: 34%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.podium-place.place-2 {
+  background: var(--color-silver);
+  min-height: 130px;
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.podium-place.place-3 {
+  background: var(--color-bronze);
+  color: #ffffff;
+  min-height: 100px;
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.leaderboard {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: rank 3;
+}
+
+.leaderboard li {
+  counter-increment: rank;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.leaderboard li::before {
+  content: counter(rank) ". ";
+  color: #999;
+  margin-right: 6px;
+}
+
+.leaderboard li.me {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ---------- Редактор квиза: двухколоночная раскладка (карточка вопросов + настройки/форма) ---------- */
+.editor-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .editor-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.question-list-card {
+  background: var(--bg-card-muted);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.question-list-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.question-list-card li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-color-light);
+  font-size: 13px;
+}
