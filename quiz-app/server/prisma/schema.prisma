@@ -1,0 +1,144 @@
+// Черновая схема — покрывает сущности из плана.
+// На следующем шаге будем уточнять поля и добавлять недостающую логику
+// (например, хранение выбранных вариантов ответа, тайминги и т.п.)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ORGANIZER
+  PARTICIPANT
+}
+
+enum QuestionType {
+  TEXT
+  IMAGE
+}
+
+enum AnswerMode {
+  SINGLE
+  MULTIPLE
+}
+
+enum SessionStatus {
+  PENDING
+  ACTIVE
+  FINISHED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  role         Role
+  createdAt    DateTime @default(now())
+
+  quizzes      Quiz[]
+  participants Participant[]
+  categories   Category[]
+}
+
+// Категории вопросов — свои у каждого организатора (используются как метка
+// на вопросе и как фильтр/группировка в редакторе).
+model Category {
+  id        String   @id @default(cuid())
+  name      String
+  ownerId   String
+  owner     User     @relation(fields: [ownerId], references: [id])
+  createdAt DateTime @default(now())
+
+  questions Question[]
+
+  @@unique([ownerId, name])
+}
+
+model Quiz {
+  id        String   @id @default(cuid())
+  title     String
+  ownerId   String
+  owner     User     @relation(fields: [ownerId], references: [id])
+  createdAt DateTime @default(now())
+
+  // Настройки правил проведения
+  shuffleQuestions   Boolean @default(false) // перемешивать порядок вопросов при каждом запуске
+  shuffleAnswers     Boolean @default(false) // перемешивать порядок вариантов ответа
+  showCorrectAnswers Boolean @default(true)  // показывать участникам правильный ответ после вопроса
+  defaultTimeLimit   Int     @default(20)    // подставляется по умолчанию при создании нового вопроса
+
+  questions Question[]
+  sessions  QuizSession[]
+}
+
+model Question {
+  id         String       @id @default(cuid())
+  quizId     String
+  quiz       Quiz         @relation(fields: [quizId], references: [id])
+  type       QuestionType
+  answerMode AnswerMode
+  text       String
+  imageUrl   String?
+  order      Int
+  timeLimit  Int          @default(20) // секунды на ответ
+
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id])
+
+  options AnswerOption[]
+  answers Answer[]
+}
+
+model AnswerOption {
+  id         String   @id @default(cuid())
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id])
+  text       String
+  isCorrect  Boolean  @default(false)
+}
+
+model QuizSession {
+  id         String        @id @default(cuid())
+  quizId     String
+  quiz       Quiz          @relation(fields: [quizId], references: [id])
+  roomCode   String        @unique
+  status     SessionStatus @default(PENDING)
+  createdAt  DateTime      @default(now())
+  startedAt  DateTime?
+  finishedAt DateTime?
+
+  participants Participant[]
+}
+
+model Participant {
+  id        String      @id @default(cuid())
+  sessionId String
+  session   QuizSession @relation(fields: [sessionId], references: [id])
+  userId    String?
+  user      User?       @relation(fields: [userId], references: [id])
+  nickname  String
+  score     Int         @default(0)
+  joinedAt  DateTime    @default(now())
+
+  answers Answer[]
+}
+
+// Ответ участника на конкретный вопрос — фиксируется в момент отправки,
+// чтобы потом можно было построить историю прохождения (личный кабинет).
+model Answer {
+  id                String   @id @default(cuid())
+  participantId     String
+  participant       Participant @relation(fields: [participantId], references: [id])
+  questionId        String
+  question          Question    @relation(fields: [questionId], references: [id])
+  selectedOptionIds String[]
+  isCorrect         Boolean
+  pointsEarned      Int      @default(0)
+  answeredAt        DateTime @default(now())
+
+  @@unique([participantId, questionId])
+}
